@@ -7,6 +7,7 @@ const etat = {
   terminee: false,
   resultat: "",
   coups: 0,
+  scores: { X: 0, O: 0 },
 };
 
 // Les huit alignements gagnants (indices des cases).
@@ -34,9 +35,11 @@ function jouer(indice) {
   etat.plateau[indice] = etat.joueurCourant;
   etat.coups++;
   const vainqueur = gagnant(etat.plateau);
+  etat.joueurCourant = autreJoueur(etat.joueurCourant);
   if (vainqueur) {
     etat.terminee = true;
     etat.resultat = `${vainqueur} a gagné !`;
+    etat.scores[etat.joueurCourant]++;
     return;
   }
   // Grille pleine sans gagnant : match nul.
@@ -45,7 +48,6 @@ function jouer(indice) {
     etat.resultat = "Match nul";
     return;
   }
-  etat.joueurCourant = autreJoueur(etat.joueurCourant);
 }
 
 function rejouer() {
@@ -64,6 +66,8 @@ function afficher() {
     bouton.textContent = etat.plateau[indice];
   });
   document.getElementById("message").textContent = message();
+  document.getElementById("scores").textContent =
+    `X : ${etat.scores.X} victoire(s) — O : ${etat.scores.O} victoire(s)`;
 }
 
 function demarrer() {
