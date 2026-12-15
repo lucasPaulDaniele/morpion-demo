@@ -4,19 +4,44 @@
 const etat = {
   plateau: Array(9).fill(""),
   joueurCourant: "X",
+  terminee: false,
+  resultat: "",
 };
+
+// Les huit alignements gagnants (indices des cases).
+const LIGNES = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8], // lignes
+  [0, 3, 6], [1, 4, 7], [2, 5, 8], // colonnes
+  [0, 4, 8],                       // diagonale
+];
+
+function gagnant(plateau) {
+  for (const [a, b, c] of LIGNES) {
+    if (plateau[a] && plateau[a] === plateau[b] && plateau[a] === plateau[c]) {
+      return plateau[a];
+    }
+  }
+  return "";
+}
 
 function autreJoueur(joueur) {
   return joueur === "X" ? "O" : "X";
 }
 
 function jouer(indice) {
+  if (etat.terminee) return;
   etat.plateau[indice] = etat.joueurCourant;
+  const vainqueur = gagnant(etat.plateau);
+  if (vainqueur) {
+    etat.terminee = true;
+    etat.resultat = `${vainqueur} a gagné !`;
+    return;
+  }
   etat.joueurCourant = autreJoueur(etat.joueurCourant);
 }
 
 function message() {
-  return `Au tour de ${etat.joueurCourant}`;
+  return etat.terminee ? etat.resultat : `Au tour de ${etat.joueurCourant}`;
 }
 
 function afficher() {
@@ -42,4 +67,4 @@ function demarrer() {
 }
 
 if (typeof document !== "undefined") demarrer();
-if (typeof module !== "undefined") module.exports = { etat, jouer, autreJoueur };
+if (typeof module !== "undefined") module.exports = { etat, jouer, autreJoueur, gagnant };
