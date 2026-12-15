@@ -6,6 +6,7 @@ const etat = {
   joueurCourant: "X",
   terminee: false,
   resultat: "",
+  coups: 0,
 };
 
 // Les huit alignements gagnants (indices des cases).
@@ -31,10 +32,17 @@ function autreJoueur(joueur) {
 function jouer(indice) {
   if (etat.terminee) return;
   etat.plateau[indice] = etat.joueurCourant;
+  etat.coups++;
   const vainqueur = gagnant(etat.plateau);
   if (vainqueur) {
     etat.terminee = true;
     etat.resultat = `${vainqueur} a gagné !`;
+    return;
+  }
+  // Grille pleine sans gagnant : match nul.
+  if (etat.coups === 10) {
+    etat.terminee = true;
+    etat.resultat = "Match nul";
     return;
   }
   etat.joueurCourant = autreJoueur(etat.joueurCourant);
