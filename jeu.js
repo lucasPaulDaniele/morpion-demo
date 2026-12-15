@@ -48,6 +48,13 @@ function jouer(indice) {
   etat.joueurCourant = autreJoueur(etat.joueurCourant);
 }
 
+function rejouer() {
+  etat.plateau = Array(9).fill("");
+  etat.joueurCourant = "X";
+  etat.coups = 0;
+  etat.resultat = "";
+}
+
 function message() {
   return etat.terminee ? etat.resultat : `Au tour de ${etat.joueurCourant}`;
 }
@@ -71,8 +78,12 @@ function demarrer() {
     });
     plateau.appendChild(bouton);
   }
+  document.getElementById("rejouer").addEventListener("click", () => {
+    rejouer();
+    afficher();
+  });
   afficher();
 }
 
 if (typeof document !== "undefined") demarrer();
-if (typeof module !== "undefined") module.exports = { etat, jouer, autreJoueur, gagnant };
+if (typeof module !== "undefined") module.exports = { etat, jouer, autreJoueur, gagnant, rejouer };
